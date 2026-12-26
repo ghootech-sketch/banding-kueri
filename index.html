@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Banding Kueri • Analisis CSV Google Search Console | GHO TECH</title>
+<meta name="description" content="Bandingkan dua ekspor kueri Search Console. Temukan penurunan klik, perubahan posisi, dan peluang masuk 10 besar. Gratis dan diproses di browser.">
+<link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="demo.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap"><nav><strong><span>◈</span> GHO TECH</strong><a href="#cara">Cara pakai ↓</a></nav>
+<h1>Banding Kueri<span>.</span></h1><p class="sub">Cari kueri yang kehilangan klik dan lihat mana yang mulai mendekati 10 besar.</p>
+<div class="inputs"><label>01 &nbsp; Periode awal<input type="file" accept=".csv,.tsv" id="early"></label><label>02 &nbsp; Periode akhir<input type="file" accept=".csv,.tsv" id="late"></label>
+<button id="run">Bandingkan CSV →</button></div>
+<div class="actions"><small>File diproses di browser Anda. Tanpa unggahan, akun, atau pelacak.</small><button id="reset">Kembali ke contoh</button></div>
+<p role="alert" id="error"></p></div></header>
+<main class="wrap">
+<div class="line"><h2 id="mode" aria-live="polite">Contoh fiktif</h2><button id="save">Unduh hasil CSV ↓</button></div>
+<div id="cards"></div>
+<p id="note"></p>
+<div class="filters"><input type="search" id="search" placeholder="Cari kueri…" aria-label="Cari kueri">
+<select id="filter" aria-label="Kelompok kueri"><option value="all">Semua kueri</option><option value="lost">Klik turun</option><option value="near">Posisi akhir &gt;10–20</option><option value="down">Posisi memburuk</option><option value="new">Hanya di akhir</option><option value="old">Hanya di awal</option></select>
+<select id="sort" aria-label="Urutkan"><option value="t">Tayangan akhir terbanyak</option><option value="loss">Klik paling turun</option><option value="gain">Posisi paling membaik</option></select></div>
+<div class="scroll" role="region" tabindex="0" aria-label="Tabel perbandingan, geser untuk melihat semua kolom"><table>
+<thead><tr><th>Kueri</th><th>Klik awal → akhir</th><th>Selisih</th><th>Tayangan</th><th>Posisi</th><th>CTR</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="actions"><button id="prev">← Sebelumnya</button><small id="count" aria-live="polite"></small><button id="next">Berikutnya →</button></div>
+<section id="cara"><h2>Cara pakai</h2>
+<ol><li>Di laporan Performa Google Search Console, pilih dua rentang waktu yang sama panjang. Samakan negara, perangkat, jenis penelusuran dan filter. Ekspor masing-masing periode secara terpisah sebagai CSV.</li>
+<li>Ekstrak ZIP jika perlu. Pilih tabel <b>Kueri</b> atau <b>Queries</b> untuk setiap periode. Butuh contoh? Unduh <a href="contoh/awal.csv" download>periode awal</a> dan <a href="contoh/akhir.csv" download>periode akhir</a>.</li>
+<li>Periksa kueri yang kliknya turun. Jika tayangan naik dan posisi memburuk, cek halaman yang muncul untuk kueri itu. Jika posisi stabil, bandingkan judul dan jawaban halaman dengan kebutuhan pencari.</li></ol>
+<p>Posisi yang lebih kecil berarti lebih dekat ke urutan pertama. Rentang di atas 10 hingga 20 adalah filter eksplorasi. Tanda — berarti kueri tidak muncul di salah satu file. Selisih hanya dihitung untuk kueri yang muncul di keduanya. CTR dihitung dari klik dibagi tayangan.</p>
+<p>Data ekspor dapat terbatas. Angka pada tabel tidak mewakili seluruh properti. <a href="https://support.google.com/webmasters/answer/12919797?hl=id">Panduan ekspor Google</a></p>
+</section>
+<footer>Alat gratis dari <a href="https://www.ghotech.web.id/layanan/seo#bandingkan-ctr">GHO TECH · Contoh membaca perubahan CTR</a> &nbsp; · &nbsp; <a href="https://github.com/ghootech-sketch/banding-kueri">Kode dan pengujian</a></footer>
+</main></body></html>
